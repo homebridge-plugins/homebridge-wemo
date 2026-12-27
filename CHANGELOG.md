@@ -8,6 +8,7 @@ All notable changes to `@homebridge-plugins/homebridge-wemo` will be documented 
 
 - fix(upnp): log when the upnp connection to a device is lost
 - fix(http): mark a device as offline when a request to it times out
+- chore(deps): dependency updates
 
 ## v7.7.7 (2026-12-01)
 
