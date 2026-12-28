@@ -7,6 +7,7 @@ All notable changes to `@homebridge-plugins/homebridge-wemo` will be documented 
 ### Changed
 
 - docs: use the new certified by homebridge badge in the readme
+- fix(link): stop a link that goes offline from breaking the saved accessories
 
 ## v7.7.8 (2026-12-27)
 
