@@ -13,6 +13,7 @@ All notable changes to `@homebridge-plugins/homebridge-wemo` will be documented 
 - fix: find a device whose ip address is a part of the manual ip of another device
 - fix: find devices on a network that comes up or changes address after homebridge starts
 - fix(upnp): keep trying when the chosen network interface is not ready at start
+- fix(maker): ask again for the sensor of a garage door when the first request failed
 
 ## v7.7.10 (2026-12-29)
 
