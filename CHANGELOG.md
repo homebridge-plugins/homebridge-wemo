@@ -18,6 +18,7 @@ All notable changes to `@homebridge-plugins/homebridge-wemo` will be documented 
 - fix(ui): show device names, serial numbers and addresses as plain text in the settings page
 - fix(upnp): keep trying when the chosen port is in use at start
 - fix(upnp): keep getting status messages when the address of the homebridge computer changes
+- fix(maker): never show a garage door as closed when its sensor could not be read
 
 ## v7.7.10 (2026-12-29)
 
