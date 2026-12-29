@@ -2,6 +2,12 @@
 
 All notable changes to `@homebridge-plugins/homebridge-wemo` will be documented in this file.
 
+## v7.7.10 (Pending Release)
+
+### Changed
+
+- fix: always send off to a device when it comes while on is still being sent
+
 ## v7.7.9 (2026-12-29)
 
 ### Changed
