@@ -155,6 +155,7 @@
                   "enum": ["switch"]
                 }
               ],
+              "description": "A garage door only shows its real state with a sensor connected to the Maker. Without one, HomeKit shows the door as open or closed once the Open/Close Time is over, without knowing if the door really moved.",
               "condition": {
                 "functionBody": "return (model.makerTypes && model.makerTypes[arrayIndices] && model.makerTypes[arrayIndices].serialNumber && model.makerTypes[arrayIndices].serialNumber.length > 0 && !model.makerTypes[arrayIndices].ignoreDevice);"
               }
