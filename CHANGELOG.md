@@ -9,6 +9,7 @@ All notable changes to `@homebridge-plugins/homebridge-wemo` will be documented 
 - docs: use the new certified by homebridge badge in the readme
 - fix(link): stop a link that goes offline from breaking the saved accessories
 - fix(link): keep link bulbs up to date in home when upnp is switched off
+- fix: report it in home when a heater or slow cooker could not be switched on or off
 
 ## v7.7.8 (2026-12-27)
 
