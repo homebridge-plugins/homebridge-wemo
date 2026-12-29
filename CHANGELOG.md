@@ -15,6 +15,7 @@ All notable changes to `@homebridge-plugins/homebridge-wemo` will be documented 
 - fix(upnp): keep trying when the chosen network interface is not ready at start
 - fix(maker): ask again for the sensor of a garage door when the first request failed
 - fix(maker): warn that the state of a garage door without a sensor is a guess
+- fix(ui): show device names, serial numbers and addresses as plain text in the settings page
 
 ## v7.7.10 (2026-12-29)
 

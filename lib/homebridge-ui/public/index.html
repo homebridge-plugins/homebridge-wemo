@@ -574,40 +574,48 @@
           option.value = a.context.serialNumber
           deviceSelect.add(option)
         })
+        // A link or a picture can only ever be on the device itself, over http
+        const getDeviceUrl = ({ ipAddress, port }) =>
+          /^[a-z0-9.-]+$/i.test(ipAddress || '') && /^[0-9]+$/.test(port || '')
+            ? 'http://' + ipAddress + ':' + port + '/'
+            : null
+        // Names, serial numbers and addresses come from the devices themselves,
+        // so they are only ever put on the page as text
         showDeviceInfo = async serialNumber => {
           homebridge.showSpinner()
           const thisAcc = cachedAccessories.find(x => x.context.serialNumber === serialNumber)
           const context = thisAcc.context
-          document.getElementById('displayName').innerHTML = thisAcc.displayName
+          document.getElementById('displayName').textContent = thisAcc.displayName
           document.getElementById('http_status').innerHTML = context.httpOnline
             ? '<i class="fas fa-circle mr-1 green-text"></i> Yes'
             : '<i class="fas fa-circle mr-1 red-text"></i> No'
           document.getElementById('upnp_status').innerHTML = context.upnpOnline
             ? '<i class="fas fa-circle mr-1 green-text"></i> Yes'
             : '<i class="fas fa-circle mr-1 red-text"></i> No'
-          document.getElementById('ipAddress').innerHTML = context.ipAddress || 'N/A'
-          document.getElementById('port').innerHTML = context.port || 'N/A'
-          document.getElementById('upnpInfo').innerHTML =
-            context.ipAddress && context.port
-              ? '<a href="http://' +
-                context.ipAddress +
-                ':' +
-                context.port +
-                '/setup.xml" target="_blank" class="primary-text">Visit XML &rarr;</a>'
-              : 'N/A'
-          document.getElementById('serialNumber').innerHTML = context.serialNumber || 'N/A'
-          document.getElementById('macAddress').innerHTML = context.macAddress || 'N/A'
-          document.getElementById('firmware').innerHTML = context.firmware || 'N/A'
-          document.getElementById('imgIcon').innerHTML =
-            context.icon && context.ipAddress && context.port
-              ? '<img src="http://' +
-                context.ipAddress +
-                ':' +
-                context.port +
-                '/' +
-                context.icon +
-                '" style="width: 150px;">'
-              : ''
+          document.getElementById('ipAddress').textContent = context.ipAddress || 'N/A'
+          document.getElementById('port').textContent = context.port || 'N/A'
+          const deviceUrl = getDeviceUrl(context)
+          const upnpInfo = document.getElementById('upnpInfo')
+          upnpInfo.textContent = deviceUrl ? '' : 'N/A'
+          if (deviceUrl) {
+            const link = document.createElement('a')
+            link.href = deviceUrl + 'setup.xml'
+            link.target = '_blank'
+            link.className = 'primary-text'
+            link.textContent = 'Visit XML \u2192'
+            upnpInfo.appendChild(link)
+          }
+          document.getElementById('serialNumber').textContent = context.serialNumber || 'N/A'
+          document.getElementById('macAddress').textContent = context.macAddress || 'N/A'
+          document.getElementById('firmware').textContent = context.firmware || 'N/A'
+          const imgIcon = document.getElementById('imgIcon')
+          imgIcon.textContent = ''
+          if (deviceUrl && context.icon) {
+            const image = document.createElement('img')
+            image.src = deviceUrl + context.icon
+            image.style.width = '150px'
+            imgIcon.appendChild(image)
+          }
           document.getElementById('deviceTable').style.display = 'inline-table'
           const configBlocks = await getConfigBlocks()
           const configEntry = findInConfig(configBlocks[0], context.serialNumber)
