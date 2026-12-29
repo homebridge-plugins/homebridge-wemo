@@ -10,6 +10,7 @@ All notable changes to `@homebridge-plugins/homebridge-wemo` will be documented 
 - fix(link): keep the bulbs of a link in the settings after a restart in semi mode
 - fix(maker): show an opened door or a switch turned off when http polling is used
 - fix: ignore an answer to the device search that has no valid address
+- fix: find a device whose ip address is a part of the manual ip of another device
 
 ## v7.7.10 (2026-12-29)
 
