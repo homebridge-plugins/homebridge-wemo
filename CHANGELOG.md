@@ -7,6 +7,7 @@ All notable changes to `@homebridge-plugins/homebridge-wemo` will be documented 
 ### Changed
 
 - fix: always send off to a device when it comes while on is still being sent
+- fix: find a device or link again when its connection failed or its address changed
 
 ## v7.7.9 (2026-12-29)
 
