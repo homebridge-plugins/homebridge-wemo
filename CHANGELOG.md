@@ -8,6 +8,7 @@ All notable changes to `@homebridge-plugins/homebridge-wemo` will be documented 
 
 - chore(deps): update the antfu eslint config to v11
 - fix(link): keep the bulbs of a link in the settings after a restart in semi mode
+- fix(maker): show an opened door or a switch turned off when http polling is used
 
 ## v7.7.10 (2026-12-29)
 
