@@ -11,6 +11,7 @@ All notable changes to `@homebridge-plugins/homebridge-wemo` will be documented 
 - fix(link): keep link bulbs up to date in home when upnp is switched off
 - fix: report it in home when a heater or slow cooker could not be switched on or off
 - fix(link): stop homebridge from ending when a wemo link cannot be reached
+- fix: show a heater or air purifier as off when it is switched off on the device itself
 
 ## v7.7.8 (2026-12-27)
 
