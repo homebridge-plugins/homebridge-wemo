@@ -13,6 +13,7 @@ All notable changes to `@homebridge-plugins/homebridge-wemo` will be documented 
 - fix(link): stop homebridge from ending when a wemo link cannot be reached
 - fix: show a heater or air purifier as off when it is switched off on the device itself
 - fix(maker): show a garage door as open when it was opened while homebridge was off
+- fix(upnp): ignore a message for an accessory whose device is not found yet
 
 ## v7.7.8 (2026-12-27)
 
