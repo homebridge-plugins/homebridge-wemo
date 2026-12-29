@@ -8,6 +8,7 @@ All notable changes to `@homebridge-plugins/homebridge-wemo` will be documented 
 
 - fix: always send off to a device when it comes while on is still being sent
 - fix: find a device or link again when its connection failed or its address changed
+- fix: remove no response from a heater or air purifier that is off after a restart
 
 ## v7.7.9 (2026-12-29)
 
