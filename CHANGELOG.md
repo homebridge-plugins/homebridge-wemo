@@ -2,7 +2,7 @@
 
 All notable changes to `@homebridge-plugins/homebridge-wemo` will be documented in this file.
 
-## v7.8.0 (Pending Release)
+## v7.8.0 (2026-12-31)
 
 ### Changed
 
