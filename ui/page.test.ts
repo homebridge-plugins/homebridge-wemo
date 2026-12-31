@@ -83,7 +83,7 @@ describe('the settings', () => {
     const { choose, click, host } = await openPage(ui, sample, 'Wemo')
     await click('My Devices')
     await choose('Device', 'Hall Light')
-    await click('Hide this device from HomeKit')
+    await click('Hide this device from Apple Home')
     expect(host.save()[0].wemoLights).toEqual([
       { label: 'Hall', serialNumber: '231447B0100B8C', ignoreDevice: true },
     ])

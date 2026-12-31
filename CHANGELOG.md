@@ -7,6 +7,7 @@ All notable changes to `@homebridge-plugins/homebridge-wemo` will be documented 
 ### Changed
 
 - chore(github): let Dependabot check for updates once a month, with small updates together
+- fix(ui): give the settings page the same look as in the other plugins
 
 ## v7.8.0 (2026-12-31)
 

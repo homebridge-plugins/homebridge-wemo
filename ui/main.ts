@@ -1,6 +1,6 @@
 import type { Device } from '@bwp91/plugin-ui-kit'
 
-import { definePluginUi, devicesTab, settingsTab, supportTab } from '@bwp91/plugin-ui-kit'
+import { definePluginUi, deviceFields, devicesTab, onlineField, settingsTab, supportTab } from '@bwp91/plugin-ui-kit'
 
 import logo from '../branding/Homebridge_x_Wemo.png'
 
@@ -31,54 +31,37 @@ export default definePluginUi({
   tabs: [
     settingsTab(),
     devicesTab({
-      fields: [
-        {
-          label: 'HTTP Status',
-          status: device => device.context.httpOnline,
-        },
-        {
-          label: 'UPnP Status',
-          status: device => device.context.upnpOnline,
-        },
-        {
-          label: 'IP Address',
-          value: device => device.context.ipAddress,
-        },
-        {
-          label: 'Port',
-          value: device => device.context.port,
-        },
-        {
-          label: 'UPnP Info',
-          link: (device) => {
-            const url = deviceUrl(device)
-            return url
-              ? { text: 'Visit XML →', url: `${url}setup.xml` }
-              : null
+      fields: deviceFields({
+        online: [
+          onlineField('HTTP Status', device => device.context.httpOnline),
+          onlineField('UPnP Status', device => device.context.upnpOnline),
+        ],
+        serialNumber: device => device.context.serialNumber,
+        firmware: device => device.context.firmware,
+        ipAddress: device => device.context.ipAddress,
+        macAddress: device => device.context.macAddress,
+        more: [
+          {
+            label: 'Port',
+            value: device => device.context.port,
           },
-        },
-        {
-          label: 'Serial Number',
-          value: device => device.context.serialNumber,
-        },
-        {
-          label: 'MAC Address',
-          value: device => device.context.macAddress,
-        },
-        {
-          label: 'Firmware',
-          value: device => device.context.firmware,
-        },
-        {
-          label: 'Picture',
-          picture: (device) => {
-            const url = deviceUrl(device)
-            return url && device.context.icon
-              ? url + device.context.icon
-              : null
+          {
+            label: 'UPnP Info',
+            link: (device) => {
+              const url = deviceUrl(device)
+              return url
+                ? { text: 'Visit XML →', url: `${url}setup.xml` }
+                : null
+            },
           },
+        ],
+        picture: (device) => {
+          const url = deviceUrl(device)
+          return url && device.context.icon
+            ? url + device.context.icon
+            : null
         },
-      ],
+      }),
       config: {
         lists: [
           'makerTypes',
