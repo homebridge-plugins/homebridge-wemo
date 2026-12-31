@@ -7,6 +7,7 @@ All notable changes to `@homebridge-plugins/homebridge-wemo` will be documented 
 ### Changed
 
 - feat(ui): use the shared settings page, and really remove devices with the remove buttons
+- chore(deps): dependency updates
 
 ## v7.7.11 (2026-12-29)
 
